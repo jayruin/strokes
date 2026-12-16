@@ -1,8 +1,9 @@
 import eslint from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import stylistic from "@stylistic/eslint-plugin";
 
-export default tseslint.config(
+export default defineConfig(
     eslint.configs.all,
     tseslint.configs.all,
     {
@@ -54,9 +55,6 @@ export default tseslint.config(
             "@stylistic": stylistic,
         },
         rules: {
-            "@stylistic/array-bracket-newline": ["error", "consistent"],
-            "@stylistic/array-bracket-spacing": ["error", "never"],
-            "@stylistic/array-element-newline": ["error", "consistent"],
             "@stylistic/arrow-parens": ["error", "always"],
             "@stylistic/arrow-spacing": ["error", { "before": true, "after": true }],
             "@stylistic/block-spacing": ["error", "always"],
@@ -68,18 +66,42 @@ export default tseslint.config(
             "@stylistic/curly-newline": ["error", "always"],
             "@stylistic/dot-location": ["error", "property"],
             "@stylistic/eol-last": ["error", "always"],
-            "@stylistic/function-call-argument-newline": ["error", "consistent"],
             "@stylistic/function-call-spacing": ["error", "never"],
-            "@stylistic/function-paren-newline": ["error", "consistent"],
             "@stylistic/generator-star-spacing": ["error", "after"],
             "@stylistic/implicit-arrow-linebreak": ["error", "beside"],
             "@stylistic/indent": ["error", 4],
             "@stylistic/indent-binary-ops": ["error", 4],
             "@stylistic/key-spacing": ["error", { "beforeColon": false, "afterColon": true, "mode": "strict" }],
             "@stylistic/keyword-spacing": ["error", { "before": true, "after": true }],
+            "@stylistic/line-comment-position": "off",
             "@stylistic/linebreak-style": ["error", "unix"],
             "@stylistic/lines-around-comment": "off",
             "@stylistic/lines-between-class-members": ["error", "always"],
+            "@stylistic/list-style": ["error", {
+                "empty": "never",
+                "overrides": {
+                    "{}": {
+                        "singleLine": {
+                            "spacing": "always"
+                        },
+                    },
+                    "[]": {
+                        "singleLine": {
+                            "spacing": "never"
+                        },
+                    },
+                    "()": {
+                        "singleLine": {
+                            "spacing": "never"
+                        },
+                    },
+                    "<>": {
+                        "singleLine": {
+                            "spacing": "never"
+                        },
+                    }
+                }
+            }],
             "@stylistic/max-len": "off",
             "@stylistic/max-statements-per-line": "off",
             "@stylistic/member-delimiter-style": ["error", {
@@ -108,9 +130,6 @@ export default tseslint.config(
             "@stylistic/no-trailing-spaces": ["error", { "skipBlankLines": false, "ignoreComments": false } ],
             "@stylistic/no-whitespace-before-property": "error",
             "@stylistic/nonblock-statement-body-position": ["error", "beside"],
-            "@stylistic/object-curly-newline": ["error", { "multiline": true, "consistent": true }],
-            "@stylistic/object-curly-spacing": ["error", "always"],
-            "@stylistic/object-property-newline": ["error", { "allowAllPropertiesOnSameLine": true }],
             "@stylistic/one-var-declaration-per-line": "off",
             "@stylistic/operator-linebreak": ["error", "before"],
             "@stylistic/padded-blocks": ["error", "never"],
@@ -130,7 +149,7 @@ export default tseslint.config(
             "@stylistic/switch-colon-spacing": ["error", { "before": false, "after": true }],
             "@stylistic/template-curly-spacing": ["error", "never"],
             "@stylistic/template-tag-spacing": ["error", "never"],
-            "@stylistic/type-annotation-spacing": ["error", { "before": false, "after": true, "overrides": { "arrow": { "before": true, "after": true } } }],
+            "@stylistic/type-annotation-spacing": ["error", { "before": false, "after": true }],
             "@stylistic/type-generic-spacing": "error",
             "@stylistic/type-named-tuple-spacing": "error",
             "@stylistic/wrap-iife": ["error", "inside", { "functionPrototypeMethods": true }],

@@ -60,19 +60,19 @@ describe.each([
     "unset",
 ])("%s is not a valid color", (color) => {
     test(`gridColor = ${color} is invalid`, () => {
-        expect(() => getFullOptions({ gridColor: color })).toThrowError("gridColor");
+        expect(() => getFullOptions({ gridColor: color })).toThrow("gridColor");
     });
 
     test(`backgroundColor = ${color} is invalid`, () => {
-        expect(() => getFullOptions({ backgroundColor: color })).toThrowError("backgroundColor");
+        expect(() => getFullOptions({ backgroundColor: color })).toThrow("backgroundColor");
     });
 
     test(`previewColor = ${color} is invalid`, () => {
-        expect(() => getFullOptions({ previewColor: color })).toThrowError("previewColor");
+        expect(() => getFullOptions({ previewColor: color })).toThrow("previewColor");
     });
 
     test(`strokeColor = ${color} is invalid`, () => {
-        expect(() => getFullOptions({ strokeColor: color })).toThrowError("strokeColor");
+        expect(() => getFullOptions({ strokeColor: color })).toThrow("strokeColor");
     });
 });
 
@@ -100,11 +100,11 @@ describe.each([
     0.5,
 ])("%s is not a valid grid size", (size) => {
     test(`gridRows = ${size} is invalid`, () => {
-        expect(() => getFullOptions({ gridRows: size })).toThrowError("gridRows");
+        expect(() => getFullOptions({ gridRows: size })).toThrow("gridRows");
     });
 
     test(`gridColumns = ${size} is invalid`, () => {
-        expect(() => getFullOptions({ gridColumns: size })).toThrowError("gridColumns");
+        expect(() => getFullOptions({ gridColumns: size })).toThrow("gridColumns");
     });
 });
 
@@ -124,7 +124,7 @@ test.each([
     1,
     100,
 ])("pauseRatio = %s is invalid", (pauseRatio) => {
-    expect(() => getFullOptions({ pauseRatio })).toThrowError("pauseRatio");
+    expect(() => getFullOptions({ pauseRatio })).toThrow("pauseRatio");
 });
 
 test.each([
@@ -142,5 +142,5 @@ test.each([
     -1,
     0,
 ])("totalStrokeDuration = %s is invalid", (totalStrokeDuration) => {
-    expect(() => getFullOptions({ totalStrokeDuration })).toThrowError("totalStrokeDuration");
+    expect(() => getFullOptions({ totalStrokeDuration })).toThrow("totalStrokeDuration");
 });

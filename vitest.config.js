@@ -1,10 +1,11 @@
+import { playwright } from "@vitest/browser-playwright"
 import { defineConfig } from "vitest/config";
 
 import fs from "fs";
 import path from "path";
 
-const src = path.resolve(__dirname, "src");
-const tests = path.resolve(__dirname, "tests");
+const src = path.resolve(import.meta.dirname, "src");
+const tests = path.resolve(import.meta.dirname, "tests");
 
 const isSubPath = (parent, child) => {
     const relativePath = path.relative(parent, child);
@@ -21,21 +22,22 @@ const customResolver = (source, importer) => {
         }
     }
 };
+const customResolverPlugin = {
+    name: "custom-resolver",
+    enforce: "pre",
+    resolveId: customResolver,
+};
 
 export default defineConfig({
     test: {
         browser: {
             enabled: true,
             headless: true,
-            provider: "playwright",
-            name: "chromium",
+            provider: playwright(),
+            instances: [
+                { browser: "chromium" }
+            ]
         },
-        alias: [
-            {
-                find: "./",
-                replacement: "./",
-                customResolver,
-            },
-        ],
     },
+    plugins: [customResolverPlugin],
 });

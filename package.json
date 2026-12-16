@@ -1,15 +1,16 @@
 {
   "type": "module",
   "devDependencies": {
-    "@eslint/js": "9.18.0",
-    "@stylistic/eslint-plugin": "2.12.1",
-    "@vitest/browser": "2.1.8",
-    "esbuild": "0.24.2",
-    "eslint": "9.18.0",
-    "playwright": "1.49.1",
-    "typescript": "5.7.3",
-    "typescript-eslint": "8.19.1",
-    "vitest": "2.1.8"
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "playwright": "1.66.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
   },
   "scripts": {
     "init": "pnpm install --frozen-lockfile && node scripts/install-browsers.js && node scripts/encode-test-data.js",
@@ -17,8 +18,9 @@
     "lint": "eslint src tests",
     "test": "node scripts/run-tests.js",
     "build": "node esbuild.config.js",
+    "lock": "node scripts/rm.js pnpm-lock.yaml && pnpm install --lockfile-only",
     "reset": "git clean -fdx",
-    "update": "node scripts/rm.js node_modules pnpm-lock.yaml && corepack use pnpm@* && pnpm update --latest && node scripts/install-browsers.js && node scripts/encode-test-data.js"
+    "update": "node scripts/rm.js node_modules pnpm-lock.yaml && pnpm self-update && pnpm update --latest -r && node scripts/install-browsers.js && node scripts/encode-test-data.js"
   },
-  "packageManager": "pnpm@10.0.0+sha512.b8fef5494bd3fe4cbd4edabd0745df2ee5be3e4b0b8b08fa643aa3e4c6702ccc0f00d68fa8a8c9858a735a0032485a44990ed2810526c875e416f001b17df12b"
+  "packageManager": "pnpm@12.29.0"
 }

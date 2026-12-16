@@ -34,10 +34,17 @@ const validateNumber = function* (value: number, name: string, range?: NumberRan
 
 const validateOptions = (options: StrokesAnimationOptions): void => {
     const {
-        includeGrid, gridColor, gridRows, gridColumns,
-        includeBackground, backgroundColor,
-        includePreview, previewColor,
-        strokeColor, pauseRatio, totalStrokeDuration,
+        includeGrid,
+        gridColor,
+        gridRows,
+        gridColumns,
+        includeBackground,
+        backgroundColor,
+        includePreview,
+        previewColor,
+        strokeColor,
+        pauseRatio,
+        totalStrokeDuration,
     } = options;
 
     const errors: Error[] = [
