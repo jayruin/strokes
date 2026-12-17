@@ -11,8 +11,6 @@ export const getRequester = (group: string): StrokesRequester => async (codePoin
 
 const isStyleRule = (rule: CSSRule): rule is CSSStyleRule => rule instanceof CSSStyleRule;
 
-const xlinkNS = "http://www.w3.org/1999/xlink";
-
 export const parser: StrokesParser = async (response) => {
     const data = await response.text();
     const xmlDocument: XMLDocument = new DOMParser().parseFromString(data, svgMediaType);
@@ -50,7 +48,7 @@ export const parser: StrokesParser = async (response) => {
                         .replace("(", "")
                         .replace(")", "")
                         .replace("#", ""),
-                )?.querySelector("use")?.getAttributeNS(xlinkNS, "href")?.replace("#", "") ?? "",
+                )?.querySelector("use")?.getAttribute("href")?.replace("#", "") ?? "",
             )?.getAttribute("d");
             if (clipPath === null || typeof clipPath === "undefined") {
                 throw new Error("Cannot get clipPath.");
