@@ -12,7 +12,7 @@ All supported sources and formats can be retrieved by calling `getSources()` and
 
 ## Sources
 
-By default, sources are not included. They are included in the dist branch and releases and can be [registered](#custom-source).
+Sources are not included for `strokes-core.js`. They are distributed separately as `{source}.source.js` can be [registered](#custom-source).
 
 - `ja-kanjivg` - Data from [KanjiVG](https://github.com/KanjiVG/kanjivg).
 - `zh-hanziwriter` - Data from [Hanzi Writer Data](https://github.com/chanind/hanzi-writer-data) which is based on data from [Make Me A Hanzi](https://github.com/skishore/makemeahanzi).
@@ -22,10 +22,12 @@ By default, sources are not included. They are included in the dist branch and r
     - `zhHans-animcjk`
     - `zhHant-animcjk`
 
-However, for convenience, a select number of sources are aliased and included. These aliases should NOT be assumed to be stable.
+However, for convenience, a select number of sources are aliased and included in `strokes.js`. These aliases should NOT be assumed to be stable.
 
 - `ja`: `ja-kanjivg`
 - `zh`: `zh-hanziwriter`
+
+`strokes-full.js` has all sources included.
 
 ## Formats
 

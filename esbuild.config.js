@@ -14,7 +14,7 @@ const formats = (await fs.readdir(formatsDirectory, { recursive: true }))
     .map(f => path.join(formatsDirectory, f));
 
 await esbuild.build({
-    entryPoints: ["src/strokes.ts", "src/strokes-core.ts"].concat(sources).concat(formats).map(f => ({ out: path.parse(f).name, in: f })),
+    entryPoints: ["src/strokes.ts", "src/strokes-core.ts", "src/strokes-full.ts"].concat(sources).concat(formats).map(f => ({ out: path.parse(f).name, in: f })),
     outdir: "dist",
     format: "esm",
     bundle: true,
